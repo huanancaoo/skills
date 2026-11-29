@@ -9,7 +9,7 @@ The collector requires Node.js 22.17 or later. It reads package-manager metadata
 
 ## Run the local check
 
-- Run `node <skill-directory>/scripts/collect-inventory.mjs scan <project-root>` after a successful direct dependency addition and on the first turn of a session. For setup or an explicit refresh, add `--refresh`. Reuse this turn's result when it covers the requested mode. If an automatic scan already ran and the user requests a refresh, run it again with `--refresh`.
+- Run automatic inventory checks only when the current task requires a project dependency or tooling inventory or immediately after successfully adding a direct dependency. Use `node <skill-directory>/scripts/collect-inventory.mjs scan <project-root>`. For setup or an explicit refresh, add `--refresh`. Reuse this turn's result when it covers the requested mode. If an automatic scan already ran and the user requests a refresh, run it again with `--refresh`.
 - Resume the task on `not-a-js-project` or `unchanged`, noting relevant mismatches. On `changed` or `refresh`, use the returned work list. The collector has recorded the observation.
 - Use `bundle` to locate packaged Skills and documentation directly. Confirm that the material applies to the installed version and the consuming workspace. Scope guide updates to verified inputs.
 - For `configurationChanges`, reuse the recorded ownership and locally review the effect on commands and domain guides. Review changes unrelated to the current task during wrap-up. Read source-based configuration without executing it. Update guidance that depended on a configuration reported as removed.

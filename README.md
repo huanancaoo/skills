@@ -84,9 +84,9 @@ npx skills add huanancaoo/skills -g
 
 在支持该 Skill 的 Agent 中，请求起草、审查或重写中文软件技术文档时，`chinese-technical-writing` 会按其适用范围生效。也可以在请求中明确指定该 Skill。
 
-安装 `vc-project` 后，在目标项目的 Codex 会话中调用 `$vc-project` 完成首次检查。清单脚本需要 Node.js 22.17 或更高版本。初始化会在 `docs/agents/` 更新领域指南，并在根 `AGENTS.md` 登记本地快检和指南阅读条件。Codex 添加依赖后立即快检，普通终端新增的依赖在下一次会话补查。版本化快照保存在 `.agents/vc-project.json`，记录联网失败后会等到版本变化或显式刷新再尝试。
+安装 `vc-project` 后，在目标项目的 Codex 会话中调用 `$vc-project` 完成首次检查。清单脚本需要 Node.js 22.17 或更高版本。初始化会在 `docs/agents/` 更新领域指南，并在根 `AGENTS.md` 登记本地快检和指南阅读条件。当前任务需要项目依赖或工具清单时运行快检，并识别此前在终端做的依赖变更。Codex 成功添加直接依赖后立即快检。版本化快照保存在 `.agents/vc-project.json`，记录联网失败后会等到版本变化或显式刷新再尝试。
 
-同一会话中显式刷新会重新核对本地配置。依赖版本和相关设置一致时会复用已核实的调研。只答复 Question List 中的部分选项时，剩余选项继续沿用原问题。
+显式刷新会重新核对本地配置，并按当前模板更新根 `AGENTS.md` 的巡检条件。依赖版本和相关设置一致时会复用已核实的调研。只答复 Question List 中的部分选项时，剩余选项继续沿用原问题。
 
 `docs/agents/code-standards.md` 记录各工作区实际使用的格式化和检查命令。缺少 ESLint 或 Prettier 时，Question List 提供采用 Biome（推荐）和补齐缺项两种方案，已有 Biome 能力会复用。两种方案都通过 ESLint 的类型感知规则 `@typescript-eslint/no-deprecated` 禁止新增已弃用 API。发现已有调用时，列出位置和替代方案，待用户确认后再迁移。
 
